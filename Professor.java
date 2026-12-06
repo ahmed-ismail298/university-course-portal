@@ -41,6 +41,6 @@ public class Professor extends Person {
 
     @Override
     public String toString(){
-        return super.toString() + ", Department: " + getDepartment() + ".\nCourses currently teaching: " + getCourseCodes();
+        return super.toString() + ", Department: " + getDepartment() + ".\nCourses currently teaching: " + (getCourseCodes().isEmpty()? "None at the time." : getCourseCodes());
     }
 }

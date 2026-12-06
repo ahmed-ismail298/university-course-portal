@@ -57,6 +57,6 @@ public class Student extends Person {
 
     @Override
     public String toString(){
-        return super.toString() + ", GPA: " + getGPA() + ".\nCourses Attended: " + getCourseCodes();
+        return super.toString() + ", GPA: " + getGPA() + ".\nCourses Attended: " + (getCourseCodes().isEmpty()? "No courses enrolled." : getCourseCodes());
     }
 }
