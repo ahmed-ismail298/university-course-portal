@@ -4,11 +4,13 @@ public class Student extends Person {
 
     private double gpa;
     private ArrayList<String> enrolledCourses;
+    private ArrayList<Gradable> gradables;
 
     Student(String name, int uniId, String email, double gpa){
         super(name, uniId, email);
         setGPA(gpa);
         this.enrolledCourses = new ArrayList<>();
+        this.gradables = new ArrayList<>();
     }
 
     void setGPA(double gpa){
@@ -40,6 +42,18 @@ public class Student extends Person {
         }
         getCourseCodes().remove(code);
     }
+
+    ArrayList<Gradable> getGradables(){
+        return this.gradables;
+    }
+
+    void addGradable(Gradable test){
+        if(getGradables().contains(test)){
+            throw new IllegalArgumentException("Dont Add DUPLICATE TESTS!");
+        }
+        getGradables().add(test);
+    }
+
 
     @Override
     public String toString(){

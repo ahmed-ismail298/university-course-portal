@@ -8,7 +8,6 @@ public class CoursePortal {
         int choice = 0;
 
         ArrayList<Person> people = new ArrayList<>();
-        ArrayList<Gradable> gradables = new ArrayList<>();
 
         while(isRunning){
             System.out.println("*****************************************");
@@ -145,24 +144,40 @@ public class CoursePortal {
                             int test = Integer.parseInt(scan.nextLine());
                             switch(test){
                                 case 1 -> {
+                                    int id;
                                     String subject;
                                     double points;
                                     double total;
+                                    System.out.print("Enter Student University Id: ");
+                                    id = Integer.parseInt(scan.nextLine());
                                     System.out.print("Enter the subject of the exam: ");
                                     subject = scan.nextLine();
                                     System.out.print("Enter Points Earned: ");
                                     points = Double.parseDouble(scan.nextLine());
                                     System.out.print("Enter Exam Total: ");
                                     total = Double.parseDouble(scan.nextLine());
+                                    boolean isFound = false;
+                                    for(Person p : people)
+                                    {
+                                        if(p.getId() == id && p instanceof Student s){
+                                            isFound = true;
+                                            s.addGradable(new Exam(subject, points, total));
+                                            }
+                                        
+                                    }
 
-                                    gradables.add(new Exam(subject, points, total));
-
+                                    if(!(isFound)){
+                                        System.out.println("No Student found with ID: " + id);
+                                    }
                                 }
                                 case 2 -> {
+                                    int id;
                                     String title;
                                     double baseScore;
                                     double penaltyPerDay;
                                     int daysLate;
+                                    System.out.print("Enter Student University Id: ");
+                                    id = Integer.parseInt(scan.nextLine());
                                     System.out.print("Enter the project title: ");
                                     title = scan.nextLine();
                                     System.out.print("Enter Base Score: ");
@@ -171,8 +186,18 @@ public class CoursePortal {
                                     penaltyPerDay = Double.parseDouble(scan.nextLine());
                                     System.out.print("Enter the number of days late: ");
                                     daysLate = Integer.parseInt(scan.nextLine());
+                                    boolean isFound = false;
+                                    for(Person p : people)
+                                    {
+                                        if(p.getId() == id && p instanceof Student s){
+                                            isFound = true;
+                                            s.addGradable(new LabProject(title, baseScore, penaltyPerDay, daysLate)); 
+                                        }
+                                    }
 
-                                    gradables.add(new LabProject(title, baseScore, penaltyPerDay, daysLate));
+                                    if(!(isFound)){
+                                        System.out.println("No Student found with ID: " + id);
+                                    }
                                 }
                                 default ->  System.out.println("Please choose either 1 or 2");
                             }
@@ -188,8 +213,23 @@ public class CoursePortal {
                         }
                     }
                     case 5 -> {
-                        for(Gradable gradable : gradables){
-                            System.out.println(gradable);
+                        int id;
+                        System.out.print("Enter Student University Id: ");
+                        id = Integer.parseInt(scan.nextLine());
+                        boolean isFound = false;
+                        for(Person p : people)
+                        {
+                            if(p.getId() == id && p instanceof Student s){
+                                isFound = true;
+                                for(Gradable gradable : s.getGradables()){
+                                    System.out.println(gradable);
+                                }
+                                            
+                            }
+                        }
+
+                        if(!(isFound)){
+                            System.out.println("No Student found with ID: " + id);
                         }
                     }
                     case 6 -> {
