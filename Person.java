@@ -40,7 +40,7 @@ public abstract class Person {
     void setEmail(String email){
 
         if(email.indexOf('@') == -1){
-            throw new IllegalArgumentException("An Eamil MUST include @provider");
+            throw new IllegalArgumentException("An Email MUST include @provider");
         }
         this.email = email;
     }

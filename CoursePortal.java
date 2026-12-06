@@ -1,6 +1,6 @@
 import java.util.*;
 public class CoursePortal {
-    public static void main(String[] ags){
+    public static void main(String[] args){
 
         Scanner scan = new Scanner(System.in);
 
@@ -15,7 +15,7 @@ public class CoursePortal {
             System.out.println("  Welcome to the AZU digital interface!  ");
             System.out.println("*****************************************");
             System.out.println("1.Add a new Personal(Student or Professor");
-            System.out.println("2.Course Manegment");
+            System.out.println("2.Course Management");
             System.out.println("3.Add Gradable");
             System.out.println("4.Print Personal");
             System.out.println("5.Print Gradable");
@@ -27,7 +27,7 @@ public class CoursePortal {
                 switch(choice){
                     case 1 -> {
                         try{
-                            System.out.println("Choose 1 for Student 2 for Proffesor");
+                            System.out.println("Choose 1 for Student 2 for Professor");
                             int role = Integer.parseInt(scan.nextLine());
                             switch(role){
                                 case 1 -> {
@@ -73,7 +73,7 @@ public class CoursePortal {
                     }
                     case 2 -> {
                         try{
-                            System.out.println("Choose 1 for Student 2 for Proffesor");
+                            System.out.println("Choose 1 for Student 2 for Professor");
                             int role = Integer.parseInt(scan.nextLine());
                             switch(role){
                                 case 1 -> {
